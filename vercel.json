@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/extra", "destination": "/api/app?__p=/extra" },
+    { "source": "/order", "destination": "/api/app?__p=/order" },
+    { "source": "/order/:no", "destination": "/api/app?__p=/order/:no" },
+    { "source": "/admin/api/:path*", "destination": "/api/app?__p=/admin/api/:path*" },
+    { "source": "/api/menu", "destination": "/api/app?__p=/api/menu" },
+    { "source": "/api/menu/:path*", "destination": "/api/app?__p=/api/menu/:path*" }
+  ]
+}
