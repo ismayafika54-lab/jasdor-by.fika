@@ -38,7 +38,7 @@ async function start(){try{S=await api('state');BASE=BASE||await fetch('data/men
  $('#login').hidden=true;$('#app').hidden=false;draw();stream()}
 function stream(){clearInterval(es);let last=null,busy=false;
  const cek=async()=>{if(busy)return;busy=true;try{const{v}=await api('ver');if(v!==last){const old=new Set(S.orders.map(o=>o.no));S=await api('state');if(last!==null&&S.orders.some(o=>!old.has(o.no)))beep();last=v;draw()}$('#lv').textContent='Realtime';$('#lv').className='live'}catch(e){$('#lv').textContent='Terputus…';$('#lv').className='live off'}busy=false};
- cek();es=setInterval(cek,10000)}
+ cek();es=setInterval(cek,5000);document.onvisibilitychange=()=>{if(!document.hidden&&PW)cek()}}
 function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.start();o.stop(a.currentTime+.5)}catch{}}
 $('#go').onclick=()=>{PW=$('#pw').value;ss.set(PW);$('#le').textContent='';start().then(()=>{if(!$('#login').hidden&&!$('#le').textContent)$('#le').textContent='Password salah'})};
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()}); $('#out').onclick=logout;

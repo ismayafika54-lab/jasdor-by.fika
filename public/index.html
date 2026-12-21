@@ -297,9 +297,9 @@ $('#oa').onclick=()=>{const o=OI;let size='';const opts=[];
 const mk=()=>{const d=new Date(Date.now()+7*36e5).toISOString().slice(2,10).replace(/-/g,'');return'JDF-'+d+'-'+(100+Math.floor(Math.random()*900))};
 let TZ='WIB';$('#tz').onclick=e=>{const b=e.target.closest('.tz');if(!b)return;TZ=b.dataset.z;document.querySelectorAll('.tz').forEach(x=>x.classList.toggle('on',x==b))};
 function fmt(m,no,nm,pt,o,g,note){const tot=g.reduce((a,x)=>a+x.sub,0),R=n=>rp(n).replace('Rp','Rp ');
- return`── .✦ FORMAT ORDER ${ST[m].name.toUpperCase()} ✦.──\nNo. Pesanan: ${no}\n*Atas Nama*: ${nm}\n*Brand/Merchant*: ${ST[m].name}\n*Nama Outlet*: ${o.name||'-'}\nAlamat Outlet: ${o.addr||'-'}\n*Jam Pengambilan*: ${pt} ${TZ}\nPesanan:\n`+
+ return`*─.✦ FORMAT ORDER ${ST[m].name.toUpperCase()} ✦.─*\n\n*No. Pesanan:* ${no}\n*Atas Nama:* ${nm}\n*Brand:* ${ST[m].name}\n*Outlet:* ${o.name||'-'}\n*Alamat Outlet:* ${o.addr||'-'}\n*Jam Pengambilan*: ${pt} ${TZ}\n\n*୨ৎ DETAIL PESANAN*\n`+
  g.map((x,i)=>`${i+1}. ${x.it.n}${x.size?' ['+x.size+']':''} x${x.q} = ${R(x.sub)}${x.opts||x.note?'\n   ↳ '+[x.opts,x.note&&'Catatan: '+x.note].filter(Boolean).join(' | '):''}`).join('\n')+
- `\n${note?'\nCatatan: '+note+'\n':''}\nSubtotal: ${R(tot)}\nTotal Bayar: ${R(tot)}\n\n\n📌 INFORMASI ORDER\n1. Silakan lakukan pembayaran melalui QRIS setelah menerima detail pesanan ini.\n2. Pesanan akan segera diproses setelah pembayaran dikonfirmasi.\n3. Estimasi proses prioritas sekitar 5–15 menit.\n\nTerima kasih sudah memesan di Jasdor by.fika! ♡\nSelamat menikmati pesananmu!`}
+ `\n${note?'\nCatatan: '+note+'\n':''}\n─────────────\nSubtotal: ${R(tot)}\n*TOTAL BAYAR:* ${R(tot)}\n─────────────\n\nINFORMASI PEMBAYARAN\n1. Silakan lakukan pembayaran melalui QRIS setelah menerima detail pesanan ini.\n2. Pesanan akan diproses setelah pembayaran dikonfirmasi.\n3. Estimasi proses prioritas sekitar 5–15 menit.\n\nTerima kasih telah memesan di Jasdor by.fika ♡\nSelamat menikmati pesananmu! ☕`}
 $('#wa').onclick=async()=>{const l=L();if(!l.length)return;const nm=$('#nm').value.trim(),pt=$('#pt').value,cno=$('#cno').value.trim();
  if(!nm||!pt){$('#er').textContent='Isi nama dan jam pengambilan dulu ya 💙';return}$('#er').textContent='';$('#wa').disabled=true;let txt=[];
  for(const m of Object.keys(ST)){const g=l.filter(x=>x.m==m);if(!g.length)continue;const o=OUT[m]||{};let no=mk();

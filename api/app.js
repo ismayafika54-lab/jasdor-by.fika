@@ -1,5 +1,5 @@
 // Jasdor by.fika — versi Vercel. Data disimpan di Upstash Redis (REST).
-const MENU_KEY=process.env.MENU_API_KEY,ADMIN=process.env.ADMIN_PASS,BASE='https://kopsu.app/api/v1';
+const MENU_KEY=process.env.MENU_API_KEY||'ak_Qdt4U8bbQr-36XZlZwpwKkb0G4gG5ad_',ADMIN=process.env.ADMIN_PASS||'ADMIN_123_NCA',BASE='https://kopsu.app/api/v1';
 const RU=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL;
 const RT=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN;
 const MERCH={fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'},cache=new Map();
