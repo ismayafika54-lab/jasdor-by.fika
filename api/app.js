@@ -30,19 +30,23 @@ async function hargaWajar(m,i,oid,custom,ov){
   let it=custom.find(x=>x.m===m&&x.n===i.n),live=null;
   if(!it&&oid&&i.id){for(const g of (await kopsu('/menu/'+m+'/outlets/'+oid)).groups)for(const p of g.products)if(String(p.id)===i.id&&p.name===i.n)live={n:p.name,c:g.name,p:p.price}}
   it=it||live||MENU[m].items.find(x=>x.n===i.n);if(!it)return null;
-  let base=o.p!=null?o.p:it.p,x=0;
+  let base=o.p!=null?o.p:it.p,x=0,asliL=null; // asliL = harga Large sebenarnya menurut API (untuk modal)
   if(i.sel){const d=await kopsu('/menu/'+m+'/outlets/'+oid+'/products/'+i.id),isSize=g=>g.key==='size'||/size|ukuran/i.test(g.name),sel={...i.sel};
     const sg=(d.options||[]).find(isSize),reg=sg&&sg.choices.find(c=>!/^\s*large\b/i.test(c.label)),big=large&&!!reg;if(big)sel[sg.key]=[reg.value];
     const has=(k,v)=>[].concat(sel[k]||[]).includes(v),vars=d.variants||[],vk=new Set(vars.flatMap(v=>Object.keys(v.options))),v=vars.find(v=>Object.entries(v.options).every(([k,val])=>has(k,val)));
-    if(v)base=v.price;for(const g of d.options||[])if(!(big&&g===sg)&&!vk.has(g.key))for(const c of g.choices)if(has(g.key,c.value))x+=c.extra_price||0;if(big)x+=sur}
+    if(v)base=v.price;for(const g of d.options||[])if(!(big&&g===sg)&&!vk.has(g.key))for(const c of g.choices)if(has(g.key,c.value))x+=c.extra_price||0;if(big){const lc=sg.choices.find(c=>/^\s*large\b/i.test(c.label)),sl={...sel,[sg.key]:[lc.value]},vl=vars.find(v=>Object.entries(v.options).every(([k,val])=>[].concat(sl[k]||[]).includes(val)));
+      if(vl&&vk.has(sg.key))asliL=vl.price;else if(lc.extra_price>0)asliL=base+lc.extra_price;x+=sur}}
   else{if(large)x+=sur;if(m==='kopken')x+=6000*TOPS.filter(t=>i.opts.includes(t)).length}
-  return promo(m,base,it)+x}
-async function cekHarga(m,list,raw,oid){const custom=await items(),ov=await all('ov'),out=[];
+  const l=large?sur:0,penuh=/merch/i.test(it.c||'')||/greeting card/i.test(it.n);
+  // Large tanpa data API: modal tidak ditebak (null), diisi manual
+  const asli=large?asliL:base,modal=asli==null?null:penuh?asli+(x-l):Math.round(asli*(m==='fore'?0.75:0.5))+(x-l);
+  return{h:promo(m,base,it)+x,modal}}
+async function cekHarga(m,list,raw,oid){const custom=await items(),ov=await all('ov'),out=[];let modal=0,lengkap=true;
   for(let n=0;n<list.length;n++){const i=list[n],r=raw[n]||{};
     try{const h=await hargaWajar(m,{...i,id:str(r.id,60),sel:r.sel&&typeof r.sel==='object'?r.sel:null},oid,custom,ov);
-      if(h==null)out.push(i.n+': menu tidak dikenali');else if(i.price<h-1)out.push(i.n+': dibayar Rp'+i.price.toLocaleString('id-ID')+', seharusnya Rp'+h.toLocaleString('id-ID'))}
-    catch(e){console.error(e);out.push(i.n+': harga belum bisa dicek')}}
-  return out.join('; ')}
+      if(h==null){lengkap=false;out.push(i.n+': menu tidak dikenali')}else{if(h.modal==null)lengkap=false;else modal+=h.modal*i.q;if(i.price<h.h-1)out.push(i.n+': dibayar Rp'+i.price.toLocaleString('id-ID')+', seharusnya Rp'+h.h.toLocaleString('id-ID'))}}
+    catch(e){lengkap=false;console.error(e);out.push(i.n+': harga belum bisa dicek')}}
+  return{warn:out.join('; '),cost:lengkap?modal:0}}
 
 module.exports=async(req,res)=>{
   const u=new URL(req.url,'http://x'),p=u.searchParams.get('__p')||u.pathname,M=req.method;u.searchParams.delete('__p');
@@ -66,9 +70,9 @@ module.exports=async(req,res)=>{
     const its=b.items.slice(0,40).map(i=>({n:str(i.n),size:str(i.size,20),opts:str(i.opts),note:str(i.note),q:Math.max(1,Math.min(99,+i.q|0)),price:Math.max(0,+i.price|0)}));
     const o={no:'',t:Date.now(),name:str(b.name,60),merchant:b.merchant,outlet:str(b.outlet,120),addr:str(b.addr,300),pickup:str(b.pickup,10),tz:['WIB','WITA','WIT'].includes(b.tz)?b.tz:'WIB',note:str(b.note,300),items:its,total:its.reduce((a,i)=>a+i.price*i.q,0),cost:0,status:'baru'};
     const d=new Date(o.t+7*36e5).toISOString().slice(2,10).replace(/-/g,'');
-    const warn=await cekHarga(b.merchant,its,b.items,/^[\w-]{1,60}$/.test(b.oid||'')?b.oid:'').catch(()=>'Harga belum bisa dicek');if(warn)o.warn=warn;
+    const{warn,cost}=await cekHarga(b.merchant,its,b.items,/^[\w-]{1,60}$/.test(b.oid||'')?b.oid:'').catch(()=>({warn:'Harga belum bisa dicek',cost:0}));if(warn)o.warn=warn;o.cost=cost;
     do o.no='JDF-'+d+'-'+(100+Math.floor(Math.random()*900));while(!await redis('HSETNX','jd:orders',o.no,JSON.stringify(o)));
-    await bump();return json(res,{...o,warn:undefined});
+    await bump();return json(res,{...o,warn:undefined,cost:undefined});
   }
   const om=p.match(/^\/order\/([\w-]+)$/);if(om){const o=await one('orders',om[1]);return o?json(res,{no:o.no,status:o.status}):json(res,{error:'ga ketemu'},404)}
   // ===== admin =====
