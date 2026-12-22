@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin · Jasdor by.fika</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f7fc;--card:#fff;--ink:#2b3f5e;--head:#33496b;--mute:#8a9db8;--line:#dce6f4;--blue:#6f9bd6;--g:linear-gradient(135deg,#6f9bd6,#94b7e5);--ok:#3fa97f;--bad:#d4607a;--warn:#e0a24a}
 @media(prefers-color-scheme:dark){:root{--bg:#18212f;--card:#222d3f;--ink:#dbe6f5;--head:#eaf2fc;--mute:#8fa3bf;--line:#33425a}}
@@ -18,6 +19,24 @@ select,input,textarea{font:inherit;font-size:14px;color:var(--ink);background:va
 .md{position:fixed;inset:0;background:rgba(30,45,70,.5);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}.md.show{display:flex}.md>div{background:var(--card);border-radius:22px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}.md label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 4px}
 .th{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--line)}.hid{opacity:.45}[hidden]{display:none!important}.md:not(.show){display:none!important;pointer-events:none}
 .lg{max-width:340px;margin:18vh auto;text-align:center}.lg .card{padding:24px}.lg input{margin:12px 0}
+
+/* ===== tampilan baru ===== */
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1060px}h1{font-weight:800;letter-spacing:-.5px}
+.tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px}.tabs button{border:0;background:none}.tabs .on{background:var(--g)}
+.card{border-radius:24px;padding:20px}.card h3{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--head)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.omz{background:linear-gradient(140deg,#3f66a6,#6f9bd6);color:#fff;border-radius:30px;padding:28px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.omz p{font-size:14px;font-weight:600}.omz strong{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-2px;line-height:1.15;margin:6px 0;overflow-wrap:anywhere}.omz small{font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiles .card{padding:16px;min-width:0}.tiles .big{font-size:20px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+.bars{height:200px;gap:10px}.bars b{font-size:11px;color:var(--head)}.bars i{max-width:44px;border-radius:12px;background:var(--line);flex:none}.bars .now i{background:var(--g)}.bars .now span{color:var(--head);font-weight:800}
+.bars .plot{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.mc{display:flex;gap:12px;align-items:center;margin-top:14px}.mc img{width:42px;height:42px;border-radius:13px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.mc>div{flex:1;min-width:0}
+.ln{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700}.tr{height:8px;border-radius:9px;background:var(--line);margin:6px 0 4px;overflow:hidden}.tr i{display:block;height:100%;background:var(--g)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}.li:last-child{border:0}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){.hero,.two{grid-template-columns:1fr}.omz{padding:22px}}
 </style></head><body><div class="w">
 <div id="login" class="lg"><div class="card"><h1>Admin <span>Jasdor</span></h1><p class="sm">Masukkan password admin</p><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="b p" id="go" style="width:100%">Masuk</button><p class="sm" id="le" style="color:var(--bad)"></p></div></div>
 <div id="app" hidden>
@@ -46,21 +65,19 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');i
 const valid=()=>S.orders.filter(o=>o.status!='batal');
 function draw(){drawD();drawO();drawM()}
 // ===== STATISTIK =====
-function drawD(){const v=valid(),T=day(Date.now()),M=T.slice(0,7),sum=a=>a.reduce((x,o)=>x+o.total,0),cost=a=>a.reduce((x,o)=>x+(o.cost||0),0);
- const td=v.filter(o=>day(o.t)==T),mo=v.filter(o=>day(o.t).startsWith(M));
- const days=[...Array(7)].map((_,i)=>{const d=day(Date.now()-(6-i)*864e5);return{d,v:sum(v.filter(o=>day(o.t)==d))}}),mx=Math.max(1,...days.map(x=>x.v));
- const bm=Object.keys(MN).map(m=>({m,v:sum(v.filter(o=>o.merchant==m)),n:v.filter(o=>o.merchant==m).length})),bx=Math.max(1,...bm.map(x=>x.v));
+function drawD(){const v=valid(),now=Date.now(),T=day(now),Y=day(now-864e5),M=T.slice(0,7),sum=a=>a.reduce((x,o)=>x+o.total,0),cost=a=>a.reduce((x,o)=>x+(o.cost||0),0);
+ const short=n=>n>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+'jt':n>=1e3?Math.round(n/1e3)+'rb':n;
+ const td=v.filter(o=>day(o.t)==T),yd=sum(v.filter(o=>day(o.t)==Y)),mo=v.filter(o=>day(o.t).startsWith(M)),diff=sum(td)-yd;
+ const days=[...Array(7)].map((_,i)=>{const t=now-(6-i)*864e5,d=day(t);return{d,h:new Date(t).toLocaleDateString('id-ID',{weekday:'short',timeZone:'Asia/Jakarta'}),v:sum(v.filter(o=>day(o.t)==d))}}),mx=Math.max(1,...days.map(x=>x.v));
+ const all=sum(v),bm=Object.keys(MN).map(m=>({m,v:sum(v.filter(o=>o.merchant==m)),n:v.filter(o=>o.merchant==m).length})).sort((a,b)=>b.v-a.v);
  const tp={};v.forEach(o=>o.items.forEach(i=>tp[i.n]=(tp[i.n]||0)+i.q));const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
- const stc=k=>S.orders.filter(o=>o.status==k).length;
- $('#d').innerHTML=`<div class="grid">
- <div class="card"><h3>Omzet hari ini</h3><div class="big">${rp(sum(td))}</div><div class="sm">${td.length} pesanan</div></div>
- <div class="card"><h3>Omzet bulan ini</h3><div class="big">${rp(sum(mo))}</div><div class="sm">${mo.length} pesanan</div></div>
- <div class="card"><h3>Penghasilan (laba) bulan ini</h3><div class="big">${rp(sum(mo)-cost(mo))}</div><div class="sm">Omzet − modal yang kamu isi di tab Pesanan</div></div>
- <div class="card"><h3>Total semua waktu</h3><div class="big">${rp(sum(v))}</div><div class="sm">Rata-rata ${rp(v.length?sum(v)/v.length:0)}/pesanan</div></div></div>
- <div class="grid" style="margin-top:12px"><div class="card" style="grid-column:span 2"><h3>7 hari terakhir</h3><div class="bars">${days.map(x=>`<div title="${rp(x.v)}"><span>${x.v?Math.round(x.v/1000)+'rb':''}</span><i style="height:${x.v/mx*100}%"></i><span>${x.d.slice(8)}/${x.d.slice(5,7)}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Per merchant</h3>${bm.map(x=>`<div class="mr">${MN[x.m]} · ${rp(x.v)} <span class="sm">(${x.n})</span><i style="width:${Math.max(2,x.v/bx*100)}%"></i></div>`).join('')}</div>
- <div class="card"><h3>Menu terlaris</h3>${top.length?top.map(([n,c])=>`<div class="mr">${esc(n)} <b>×${c}</b></div>`).join(''):'<div class="sm">Belum ada data</div>'}</div>
- <div class="card"><h3>Status pesanan</h3>${[['baru','Baru'],['proses','Diproses'],['siap','Siap diambil'],['selesai','Selesai'],['batal','Dibatalkan']].map(([k,l])=>`<div class="mr"><span class="st ${k}">${l}</span> <b>${stc(k)}</b></div>`).join('')}</div></div>`}
+ const tile=(l,n,s)=>`<div class="card"><h3>${l}</h3><div class="big">${n}</div><div class="sm">${s}</div></div>`;
+ $('#d').innerHTML=`<div class="hero"><div class="omz"><p>Omzet bulan ini</p><strong>${rp(sum(mo))}</strong><small>${mo.length} pesanan, tidak termasuk yang dibatalkan</small></div>
+ <div class="tiles">${tile('Omzet hari ini',rp(sum(td)),td.length+' pesanan')}${tile('Dibanding kemarin',(diff>0?'+':diff<0?'−':'')+rp(Math.abs(diff)),'Kemarin '+rp(yd))}${tile('Laba bulan ini',rp(sum(mo)-cost(mo)),'Modal '+rp(cost(mo)))}${tile('Total semua waktu',rp(all),'Rata-rata '+rp(v.length?all/v.length:0))}</div></div>
+ <div class="two"><div class="card"><h3>Omzet 7 hari terakhir: ${rp(days.reduce((a,x)=>a+x.v,0))}</h3><div class="bars">${days.map(x=>`<div class="${x.d==T?'now':''}" title="${rp(x.v)}"><div class="plot"><b>${x.v?short(x.v):''}</b><i style="height:${x.v/mx*75}%"></i></div><span>${x.h} ${+x.d.slice(8)}</span></div>`).join('')}</div></div>
+ <div class="card"><h3>Omzet per merchant</h3>${bm.map(x=>{const p=all?Math.round(x.v/all*100):0;return`<div class="mc"><img src="img/brand/${x.m}.png" alt=""><div><div class="ln"><span>${MN[x.m]}</span><span>${rp(x.v)}</span></div><div class="tr"><i style="width:${p}%"></i></div><div class="sm">${x.n} pesanan, ${p}% dari total</div></div></div>`}).join('')}</div></div>
+ <div class="two"><div class="card"><h3>Menu terlaris</h3>${top.length?top.map(([n,c])=>`<div class="li"><span>${esc(n)}</span><b>${c} terjual</b></div>`).join(''):'<div class="sm">Belum ada penjualan.</div>'}</div>
+ <div class="card"><h3>Status pesanan</h3>${[['baru','Baru'],['proses','Diproses'],['siap','Siap diambil'],['selesai','Selesai'],['batal','Dibatalkan']].map(([k,l])=>`<div class="li"><span class="st ${k}">${l}</span><b>${S.orders.filter(o=>o.status==k).length}</b></div>`).join('')}</div></div>`}
 // ===== PESANAN =====
 const NEXT={baru:'proses',proses:'siap',siap:'selesai'},LBL={baru:'Proses',proses:'Siap',siap:'Selesai'};
 function drawO(){const f=['semua','baru','proses','siap','selesai','batal'],L=S.orders.filter(o=>filt=='semua'||o.status==filt);
