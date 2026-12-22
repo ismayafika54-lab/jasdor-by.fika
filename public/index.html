@@ -274,7 +274,7 @@ const TOP=['Espresso Shot Kenangan Blend','Espresso Shot Juwara Beans','Golden B
 const DEF=m=>DEF0(m).concat(m=='kopken'?[{key:'topping',name:'Topping',multi:1,ch:TOP.map(t=>[t,6000,t])}]:[]);
 const plain=i=>noPromo(i)||/food|toast|bites|pastry|deli|boulangerie|chicken|bottled|ready|home|combo|merch|snack|bread/i.test(i.c)||/croissant|toast|chicken|roti|cake|sandwich|donut|cookie|brownie|bagel|muffin|waffle|danish|puff|nugget|burger|panini|fries|bread|croffle|\bpie\b|sausage|dimsum|pasta|risoles|tumbler|tote|mug\b/i.test(i.n);
 let OI=null;
-function addLine(it,o){const key=[it.k,o.size,o.opts,o.note,o.bp].join('|');(cart[key]=cart[key]||{q:0,m:cur,it,bp:o.bp,x:o.x,size:o.size,opts:o.opts,note:o.note}).q+=o.q;upd()}
+function addLine(it,o){const key=[it.k,o.size,o.opts,o.note,o.bp].join('|');(cart[key]=cart[key]||{q:0,m:cur,it,ck:o.ck,bp:o.bp,x:o.x,size:o.size,opts:o.opts,note:o.note}).q+=o.q;upd()}
 function openOpt(it){if(!it)return;const pl=plain(it),g=pl?[]:DEF(cur);
  OI={it,g,touched:new Set(),s:g.map(x=>x.multi?[]:[0]),q:1,vars:[],vk:new Set(),load:!pl&&!!(OUT[cur]&&OUT[cur].id&&it.id)};$('#on').value='';rOpt();$('#os').classList.add('show');
  if(OI.load){const o=OI;fetch('/api/menu/'+cur+'/outlets/'+OUT[cur].id+'/products/'+it.id).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(OI!==o)return;if(!(j.options||[]).length)throw 'kosong';
@@ -300,7 +300,7 @@ $('#og').onclick=e=>{const b=e.target.closest('.ch,.tpr');if(!b)return;const i=+
 $('#om').onclick=()=>{OI.q=Math.max(1,OI.q-1);rOpt()};$('#op').onclick=()=>{OI.q=Math.min(99,OI.q+1);rOpt()};
 $('#oa').onclick=()=>{const o=OI;let size='';const opts=[];
  vis().forEach(({g,i})=>{const l=o.s[i].map(j=>g.ch[j]&&g.ch[j][0]).filter(Boolean).map(x=>/^ice$/i.test(x)?'Iced':x);if(/size/i.test(g.name))size=l[0]||'';else if(g.multi)l.forEach(x=>opts.push('+'+x));else if(l.length)opts.push(l.join(' + '))});
- const u=unit();addLine(o.it,{q:o.q,x:u.x,bp:u.bp,size,opts:opts.join(', '),note:$('#on').value.trim()});$('#os').classList.remove('show');OI=null};
+ const u=unit();addLine(o.it,{ck:{oid:OUT[cur]&&OUT[cur].id,sel:o.src=='api'?Object.fromEntries(vis().map(({g,i})=>[g.key,o.s[i].map(j=>g.ch[j]&&g.ch[j][2])])):null},q:o.q,x:u.x,bp:u.bp,size,opts:opts.join(', '),note:$('#on').value.trim()});$('#os').classList.remove('show');OI=null};
 // ====== CHECKOUT: simpan ke server (masuk admin realtime) + kirim format order ke WhatsApp ======
 const mk=()=>{const d=new Date(Date.now()+7*36e5).toISOString().slice(2,10).replace(/-/g,'');return'JDF-'+d+'-'+(100+Math.floor(Math.random()*900))};
 let TZ='WIB';$('#tz').onclick=e=>{const b=e.target.closest('.tz');if(!b)return;TZ=b.dataset.z;document.querySelectorAll('.tz').forEach(x=>x.classList.toggle('on',x==b))};
@@ -311,7 +311,7 @@ function fmt(m,no,nm,pt,o,g,note){const tot=g.reduce((a,x)=>a+x.sub,0),R=n=>rp(n
 $('#wa').onclick=async()=>{const l=L();if(!l.length)return;const nm=$('#nm').value.trim(),pt=$('#pt').value,cno=$('#cno').value.trim();
  if(!nm||!pt){$('#er').textContent='Isi nama dan jam pengambilan dulu ya 💙';return}$('#er').textContent='';$('#wa').disabled=true;let txt=[];
  for(const m of Object.keys(ST)){const g=l.filter(x=>x.m==m);if(!g.length)continue;const o=OUT[m]||{};let no=mk();
-  try{const r=await fetch('/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({merchant:m,name:nm,outlet:o.name||'-',addr:o.addr||'-',pickup:pt,tz:TZ,note:cno,items:g.map(x=>({n:x.it.n,size:x.size,opts:x.opts,note:x.note,q:x.q,price:x.sub/x.q}))})}),j=await r.json();if(r.ok)no=j.no}catch{}
+  try{const r=await fetch('/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({merchant:m,name:nm,outlet:o.name||'-',addr:o.addr||'-',pickup:pt,tz:TZ,note:cno,oid:(g.find(x=>x.ck&&x.ck.oid)||{ck:{}}).ck.oid,items:g.map(x=>({id:x.it.id,sel:x.ck&&x.ck.sel,n:x.it.n,size:x.size,opts:x.opts,note:x.note,q:x.q,price:x.sub/x.q}))})}),j=await r.json();if(r.ok)no=j.no}catch{}
   txt.push(fmt(m,no,nm,pt,o,g,cno))}
  $('#wa').disabled=false;cart={};upd();$('#cs').classList.remove('show');location.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt.join('\n\n━━━━━━━━\n\n'))};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.sheet').classList.remove('show'));

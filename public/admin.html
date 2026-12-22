@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/admin.webmanifest"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="icon" href="/img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin Jasdor"><meta name="theme-color" content="#f3f7fc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#18212f" media="(prefers-color-scheme:dark)">
 <title>Admin · Jasdor by.fika</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -57,22 +59,31 @@ body{padding:0 12px 40px}
 .tm td:nth-child(5){grid-area:aksi;display:flex;gap:8px}.tm td:nth-child(5) .b{flex:1;padding:10px}
 .tp tr td[colspan],.tm tr td[colspan]{grid-column:1/-1;grid-row:1}
 }
+/* ===== laporan ===== */
+#r .card{margin-bottom:14px}.rf label{font-size:12px;font-weight:700;color:var(--mute)}.rf input,.rf select{margin-top:4px;min-width:0}.ra{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}#r .rg .card{margin:0}.rg .big{font-size:20px;overflow-wrap:anywhere}
+@media(max-width:720px){.tabs button{padding:10px 4px}.rf>*{flex-basis:40%}.ra .b{flex:1 1 40%}.tl,.tl tbody{display:block}.tl tr:first-child{display:none}.tl tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}.tl td{border:0;padding:1px 0}.tl td[colspan]{grid-column:1/-1}}
+@media print{header,.tabs,.rf,.ra,#r>.card:first-child{display:none!important}body{background:#fff}}
+.w{padding-top:env(safe-area-inset-top)}
+#al{position:fixed;inset:0;z-index:20;background:rgba(30,45,70,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#al>div{background:var(--card);border-top:8px solid var(--bad);border-radius:22px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow:auto}#al h2{font-size:18px;color:var(--bad);margin-bottom:8px}#al .li{display:block}#al .row{margin:14px 0 0}
 </style></head><body><div class="w">
 <div id="login" class="lg"><div class="card"><h1>Admin <span>Jasdor</span></h1><p class="sm">Masukkan password admin</p><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="b p" id="go" style="width:100%">Masuk</button><p class="sm" id="le" style="color:var(--bad)"></p></div></div>
 <div id="app" hidden>
 <header><h1>Admin <span>Jasdor by.fika</span></h1><span class="live" id="lv">Realtime</span><button class="b s" id="out">Keluar</button></header>
-<div class="tabs"><button data-t="d" class="on">Statistik</button><button data-t="o">Pesanan</button><button data-t="m">Menu</button></div>
-<section id="d"></section><section id="o" hidden></section><section id="m" hidden></section></div></div>
+<div class="tabs"><button data-t="d" class="on">Statistik</button><button data-t="o">Pesanan</button><button data-t="r">Laporan</button><button data-t="m">Menu</button></div>
+<section id="d"></section><section id="o" hidden></section><section id="r" hidden></section><section id="m" hidden></section></div></div>
+<div id="al" role="alertdialog" aria-label="Peringatan harga" hidden></div>
 <div class="md" id="md"><div id="mb"></div></div>
 <script>
 const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),MN={fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'};
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ss={get(){try{return sessionStorage.pw||''}catch{return''}},set(v){try{sessionStorage.pw=v}catch{}}};
+const ss={get(){try{return localStorage.pw||''}catch{return''}},set(v){try{v?localStorage.pw=v:localStorage.removeItem('pw')}catch{}}};
 window.onerror=m=>{const e=document.querySelector('#le');if(e)e.textContent='Error: '+m};
 let PW=ss.get(),S={orders:[],items:[],ov:{}},BASE=null,mer='kopken',filt='semua',q='',es;
 const api=async(p,o={})=>{const r=await fetch('/admin/api/'+p,{...o,headers:{'x-admin-pass':PW,'content-type':'application/json'}});if(r.status==401){logout();throw 0}let j;try{j=await r.json()}catch{throw new Error('Server admin tidak ditemukan. Cek deployment Vercel dan vercel.json.')}if(!r.ok)throw new Error(j.error||'Gagal');return j};
 const day=t=>new Date(t+7*36e5).toISOString().slice(0,10);
-function logout(){ss.set('');PW='';if(es)clearInterval(es);$('#app').hidden=true;$('#login').hidden=false}
+function logout(){ss.set('');PW='';if(es)clearInterval(es);$('#app').hidden=true;$('#al').hidden=true;$('#login').hidden=false}
 async function start(){try{S=await api('state');BASE=BASE||await fetch('data/menu.json').then(r=>r.json())}catch(e){logout();$('#le').textContent=(e&&e.message)||'';return}
  $('#login').hidden=true;$('#app').hidden=false;draw();stream()}
 function stream(){clearInterval(es);let last=null,busy=false;
@@ -81,9 +92,15 @@ function stream(){clearInterval(es);let last=null,busy=false;
 function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.start();o.stop(a.currentTime+.5)}catch{}}
 $('#go').onclick=()=>{PW=$('#pw').value;ss.set(PW);$('#le').textContent='';start().then(()=>{if(!$('#login').hidden&&!$('#le').textContent)$('#le').textContent='Password salah'})};
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()}); $('#out').onclick=logout;
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['d','o','m'].forEach(k=>$('#'+k).hidden=k!=b.dataset.t)};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['d','o','r','m'].forEach(k=>$('#'+k).hidden=k!=b.dataset.t)};
 const valid=()=>S.orders.filter(o=>o.status!='batal');
-function draw(){drawD();drawO();drawM()}
+function draw(){drawD();drawO();drawR();drawM();alarm()}
+// ===== POPUP harga janggal =====
+const seen=()=>{try{return JSON.parse(localStorage.seenWarn||'[]')}catch{return[]}};
+function alarm(){const L=S.orders.filter(o=>o.warn&&o.status=='baru'&&!seen().includes(o.no)),a=$('#al');a.hidden=!L.length;if(!L.length)return;
+ a.innerHTML=`<div><h2>⚠ Cek harga pesanan</h2><p class="sm">Jangan diproses sebelum uang masuk dicocokkan.</p>${L.map(o=>`<div class="li"><b>${esc(o.no)} · ${esc(o.name)}</b><div class="sm">Total dikirim: ${rp(o.total)}</div><div>${esc(o.warn)}</div></div>`).join('')}<div class="row"><button class="b" id="ax">Tutup</button><button class="b p" id="av">Lihat pesanan</button></div></div>`;
+ const tutup=()=>{try{localStorage.seenWarn=JSON.stringify(seen().concat(L.map(o=>o.no)).slice(-200))}catch{}a.hidden=true};
+ $('#ax').onclick=tutup;$('#av').onclick=()=>{tutup();filt='baru';drawO();$('.tabs [data-t=o]').click()}}
 // ===== STATISTIK =====
 function drawD(){const v=valid(),now=Date.now(),T=day(now),Y=day(now-864e5),M=T.slice(0,7),sum=a=>a.reduce((x,o)=>x+o.total,0),cost=a=>a.reduce((x,o)=>x+(o.cost||0),0);
  const short=n=>n>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+'jt':n>=1e3?Math.round(n/1e3)+'rb':n;
@@ -102,12 +119,29 @@ function drawD(){const v=valid(),now=Date.now(),T=day(now),Y=day(now-864e5),M=T.
 const NEXT={baru:'proses',proses:'siap',siap:'selesai'},LBL={baru:'Proses',proses:'Siap',siap:'Selesai'};
 function drawO(){const f=['semua','baru','proses','siap','selesai','batal'],L=S.orders.filter(o=>filt=='semua'||o.status==filt);
  $('#o').innerHTML=`<div class="row"><select id="fs">${f.map(x=>`<option ${x==filt?'selected':''}>${x}</option>`).join('')}</select></div><div class="card sc"><table class="tp"><tr><th>No / Waktu</th><th>Pesanan</th><th>Total</th><th>Modal</th><th>Status</th><th></th></tr>${L.map(o=>`<tr><td><b>${esc(o.no)}</b><div class="sm">${new Date(o.t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}<br>${esc(o.name)} · ambil ${esc(o.pickup)} ${esc(o.tz||'WIB')}</div></td>
- <td><div class="sm" style="margin:0 0 3px">${MN[o.merchant]} · ${esc(o.outlet)}</div>${o.note?'<div class="sm" style="margin:0 0 3px">Catatan: '+esc(o.note)+'</div>':''}${o.items.map(i=>`${i.q}× ${esc(i.n)}${i.size?' ['+esc(i.size)+']':''}${i.opts?'<div class="sm">↳ '+esc(i.opts)+'</div>':'<br>'}`).join('')}</td>
+ <td><div class="sm" style="margin:0 0 3px">${MN[o.merchant]} · ${esc(o.outlet)}</div>${o.note?'<div class="sm" style="margin:0 0 3px">Catatan: '+esc(o.note)+'</div>':''}${o.warn?'<div class="sm" style="color:var(--bad);font-weight:700">⚠ Cek harga: '+esc(o.warn)+'</div>':''}${o.items.map(i=>`${i.q}× ${esc(i.n)}${i.size?' ['+esc(i.size)+']':''}${i.opts?'<div class="sm">↳ '+esc(i.opts)+'</div>':'<br>'}`).join('')}</td>
  <td><b>${rp(o.total)}</b></td><td><input style="width:90px" type="number" min="0" value="${o.cost||0}" data-cost="${o.no}"></td><td><span class="st ${o.status}">${o.status}</span></td>
  <td>${NEXT[o.status]?`<button class="b p s" data-n="${o.no}" data-s="${NEXT[o.status]}">${LBL[o.status]}</button> `:''}${o.status!='batal'&&o.status!='selesai'?`<button class="b s r" data-n="${o.no}" data-s="batal">Batal</button> `:''}<button class="b s r" data-del="${o.no}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="sm">Belum ada pesanan.</td></tr>'}</table></div>`}
 $('#o').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)await api('orders/'+b.dataset.n,{method:'PATCH',body:JSON.stringify({status:b.dataset.s})});
  if(b.dataset.del&&confirm('Hapus pesanan '+b.dataset.del+' permanen?'))await api('orders/'+b.dataset.del,{method:'DELETE'})};
 $('#o').onchange=async e=>{if(e.target.id=='fs'){filt=e.target.value;drawO()}if(e.target.dataset.cost)await api('orders/'+e.target.dataset.cost,{method:'PATCH',body:JSON.stringify({cost:e.target.value})})};
+// ===== LAPORAN PENJUALAN =====
+function repList(){const a=$('#r1').value,b=$('#r2').value,m=$('#rm').value,c=$('#rq').value.trim().toLowerCase();
+ return valid().filter(o=>{const d=day(o.t);return(!a||d>=a)&&(!b||d<=b)&&(!m||o.merchant==m)&&(!c||(o.no+' '+o.name).toLowerCase().includes(c))}).sort((x,y)=>y.t-x.t)}
+const tgl=t=>new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
+function drawR(){if(!$('#r1')){$('#r').innerHTML=`<div class="card"><h3>Filter periode</h3><div class="row rf"><label>Dari tanggal<input type="date" id="r1"></label><label>Sampai tanggal<input type="date" id="r2"></label><label>Merchant<select id="rm"><option value="">Semua merchant</option>${Object.keys(MN).map(m=>`<option value="${m}">${MN[m]}</option>`).join('')}</select></label><label>Cari<input type="search" id="rq" placeholder="No pesanan / nama"></label></div>
+ <div class="ra"><button class="b" id="rh">Hari ini</button><button class="b" id="rz">Reset</button><button class="b" id="rp">Cetak</button><button class="b p" id="rc">Download CSV</button></div></div><div id="rx"></div>`;
+ $('#r').oninput=drawR;$('#r').onclick=e=>{const i=e.target.id;if(i=='rh'){$('#r1').value=$('#r2').value=day(Date.now())}if(i=='rz')['r1','r2','rm','rq'].forEach(k=>$('#'+k).value='');if(i=='rh'||i=='rz')drawR();if(i=='rc')csv();if(i=='rp')window.print()}}
+ const L=repList(),tot=L.reduce((x,o)=>x+o.total,0),laba=tot-L.reduce((x,o)=>x+(o.cost||0),0),tp={};let unit=0;
+ L.forEach(o=>o.items.forEach(i=>{const t=tp[i.n]=tp[i.n]||{q:0,v:0};t.q+=+i.q;t.v+=i.q*(i.price||0);unit+=+i.q}));
+ const top=Object.entries(tp).sort((a,b)=>b[1].q-a[1].q).slice(0,5),box=(l,v)=>`<div class="card"><h3>${l}</h3><div class="big">${v}</div></div>`;
+ $('#rx').innerHTML=`<div class="rg">${box('Total pendapatan',rp(tot))}${box('Laba',rp(laba))}${box('Jumlah transaksi',L.length)}${box('Produk terjual',unit)}${box('Rata-rata transaksi',rp(L.length?tot/L.length:0))}</div>
+ <div class="card"><h3>Produk terlaris</h3>${top.map(([n,t])=>`<div class="li"><span>${esc(n)}</span><b>${t.q} terjual · ${rp(t.v)}</b></div>`).join('')||'<div class="sm">Belum ada data.</div>'}</div>
+ <div class="card"><h3>Riwayat transaksi</h3><table class="tl"><tr><th>No pesanan</th><th>Tanggal</th><th>Pelanggan</th><th>Merchant</th><th>Total</th></tr>${L.map(o=>`<tr><td><b>${esc(o.no)}</b></td><td>${tgl(o.t)}</td><td>${esc(o.name)}</td><td>${MN[o.merchant]}</td><td><b>${rp(o.total)}</b></td></tr>`).join('')||'<tr><td colspan="5" class="sm">Tidak ada transaksi pada filter ini.</td></tr>'}</table></div>`}
+function csv(){const L=repList();if(!L.length)return alert('Tidak ada data untuk di-download.');
+ const q=v=>{let t=String(v==null?'':v);if(typeof v=='string'&&/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+ const rows=[['No Pesanan','Tanggal','Pelanggan','Merchant','Outlet','Item','Status','Total','Modal','Laba'],...L.map(o=>[o.no,day(o.t),o.name,MN[o.merchant],o.outlet,o.items.map(i=>i.q+'x '+i.n+(i.size?' ('+i.size+')':'')).join(', '),o.status,o.total,o.cost||0,o.total-(o.cost||0)])];
+ const u=URL.createObjectURL(new Blob(['\ufeffsep=;\n'+rows.map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=`laporan-${$('#r1').value||'awal'}_${$('#r2').value||day(Date.now())}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 // ===== MENU (CRUD) =====
 function rows(){const k=m=>m+'|';const base=BASE[mer].items.map(i=>({...i,key:mer+'|'+i.n,base:1,ov:S.ov[mer+'|'+i.n]||{}})),cu=S.items.filter(i=>i.m==mer).map(i=>({...i,custom:1,ov:{}}));
  return[...cu,...base].filter(i=>i.n.toLowerCase().includes(q.toLowerCase()))}
