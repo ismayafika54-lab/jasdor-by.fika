@@ -2,7 +2,7 @@
 const MENU_KEY=process.env.MENU_API_KEY||'ak_Qdt4U8bbQr-36XZlZwpwKkb0G4gG5ad_',ADMIN=process.env.ADMIN_PASS||'ADMIN_123_NCA',BASE='https://kopsu.app/api/v1';
 const RU=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL;
 const RT=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN;
-const MERCH={fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'},cache=new Map();
+const MERCH={chagee:'Chagee',fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'},cache=new Map();
 const str=(v,n=200)=>String(v==null?'':v).slice(0,n);
 const json=(res,o,c=200)=>{res.statusCode=c;res.setHeader('content-type','application/json');res.setHeader('cache-control','no-store');res.end(JSON.stringify(o))};
 async function redis(...cmd){
@@ -22,24 +22,24 @@ async function read(req){
 // ===== cek harga di server: meniru rumus di public/index.html, ubah dua-duanya kalau promo berubah =====
 const MENU=require('../public/data/menu.json');
 const TOPS=['Espresso Shot Kenangan Blend','Espresso Shot Juwara Beans','Golden Boba','Grass Jelly','Oreo','Whipped Cream Chocolate','Whipped Cream Vanilla','Caramel Crumble','Gula Aren'];
-const promo=(m,p,it)=>{if(/merch/i.test(it.c||'')||/greeting card/i.test(it.n))return p;const v=Math.round((m==='fore'?p*.8:p*.5+5000)/100)*100;return Math.min(v,p)};
+const promo=(m,p,it)=>{if(/merch/i.test(it.c||'')||/greeting card/i.test(it.n))return p;const v=Math.round((m==='chagee'?p*.7:m==='fore'?p*.8:p*.5+5000)/100)*100;return Math.min(v,p)};
 async function kopsu(q){const hit=cache.get(q);if(hit&&Date.now()-hit.t<3e5)return JSON.parse(hit.b);
   const r=await fetch(BASE+q,{headers:{'X-API-Key':MENU_KEY}}),b=await r.text();if(!r.ok)throw new Error('kopsu '+r.status);cache.set(q,{t:Date.now(),b});return JSON.parse(b)}
 async function hargaWajar(m,i,oid,custom,ov){
-  const o=ov[m+'|'+i.n]||{},large=/^\s*large\b/i.test(i.size),sur=m==='fore'?7000:5000;
+  const o=ov[m+'|'+i.n]||{},large=/^\s*large\b/i.test(i.size),sur=m==='chagee'?0:m==='fore'?7000:5000;
   let it=custom.find(x=>x.m===m&&x.n===i.n),live=null;
   if(!it&&oid&&i.id){for(const g of (await kopsu('/menu/'+m+'/outlets/'+oid)).groups)for(const p of g.products)if(String(p.id)===i.id&&p.name===i.n)live={n:p.name,c:g.name,p:p.price}}
-  it=it||live||MENU[m].items.find(x=>x.n===i.n);if(!it)return null;
+  it=it||live||(MENU[m]?MENU[m].items:[]).find(x=>x.n===i.n);if(!it)return null;
   let base=o.p!=null?o.p:it.p,x=0,asliL=null; // asliL = harga Large sebenarnya menurut API (untuk modal)
   if(i.sel){const d=await kopsu('/menu/'+m+'/outlets/'+oid+'/products/'+i.id),isSize=g=>g.key==='size'||/size|ukuran/i.test(g.name),sel={...i.sel};
-    const sg=(d.options||[]).find(isSize),reg=sg&&sg.choices.find(c=>!/^\s*large\b/i.test(c.label)),big=large&&!!reg;if(big)sel[sg.key]=[reg.value];
+    const sg=(d.options||[]).find(isSize),reg=sg&&sg.choices.find(c=>!/^\s*large\b/i.test(c.label)),big=m!=="chagee"&&large&&!!reg;if(big)sel[sg.key]=[reg.value];
     const has=(k,v)=>[].concat(sel[k]||[]).includes(v),vars=d.variants||[],vk=new Set(vars.flatMap(v=>Object.keys(v.options))),v=vars.find(v=>Object.entries(v.options).every(([k,val])=>has(k,val)));
     if(v)base=v.price;for(const g of d.options||[])if(!(big&&g===sg)&&!vk.has(g.key))for(const c of g.choices)if(has(g.key,c.value))x+=c.extra_price||0;if(big){const lc=sg.choices.find(c=>/^\s*large\b/i.test(c.label)),sl={...sel,[sg.key]:[lc.value]},vl=vars.find(v=>Object.entries(v.options).every(([k,val])=>[].concat(sl[k]||[]).includes(val)));
       if(vl&&vk.has(sg.key))asliL=vl.price;else if(lc.extra_price>0)asliL=base+lc.extra_price;x+=sur}}
   else{if(large)x+=sur;if(m==='kopken')x+=6000*TOPS.filter(t=>i.opts.includes(t)).length}
   const l=large?sur:0,penuh=/merch/i.test(it.c||'')||/greeting card/i.test(it.n);
   // Large tanpa data API: modal tidak ditebak (null), diisi manual
-  const asli=large?asliL:base,modal=asli==null?null:penuh?asli+(x-l):Math.round(asli*(m==='fore'?0.75:0.5))+(x-l);
+  const asli=large?asliL:base,modal=m==='chagee'||asli==null?null:penuh?asli+(x-l):Math.round(asli*(m==='fore'?0.75:0.5))+(x-l);
   return{h:promo(m,base,it)+x,modal}}
 async function cekHarga(m,list,raw,oid){const custom=await items(),ov=await all('ov'),out=[];let modal=0,lengkap=true;
   for(let n=0;n<list.length;n++){const i=list[n],r=raw[n]||{};

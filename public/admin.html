@@ -76,7 +76,7 @@ body{padding:0 12px 40px}
 <div id="al" role="alertdialog" aria-label="Peringatan harga" hidden></div>
 <div class="md" id="md"><div id="mb"></div></div>
 <script>
-const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),MN={fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'};
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),MN={chagee:'Chagee',fore:'Fore Coffee',kopken:'Kopi Kenangan',janjiw:'Janji Jiwa'};
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ss={get(){try{return localStorage.pw||''}catch{return''}},set(v){try{v?localStorage.pw=v:localStorage.removeItem('pw')}catch{}}};
 window.onerror=m=>{const e=document.querySelector('#le');if(e)e.textContent='Error: '+m};
@@ -112,7 +112,7 @@ function drawD(){const v=valid(),now=Date.now(),T=day(now),Y=day(now-864e5),M=T.
  $('#d').innerHTML=`<div class="hero"><div class="omz"><p>Omzet bulan ini</p><strong>${rp(sum(mo))}</strong><small>${mo.length} pesanan, tidak termasuk yang dibatalkan</small></div>
  <div class="tiles">${tile('Omzet hari ini',rp(sum(td)),td.length+' pesanan')}${tile('Dibanding kemarin',(diff>0?'+':diff<0?'−':'')+rp(Math.abs(diff)),'Kemarin '+rp(yd))}${tile('Laba bulan ini',rp(sum(mo)-cost(mo)),'Modal '+rp(cost(mo)))}${tile('Total semua waktu',rp(all),'Rata-rata '+rp(v.length?all/v.length:0))}</div></div>
  <div class="two"><div class="card"><h3>Omzet 7 hari terakhir: ${rp(days.reduce((a,x)=>a+x.v,0))}</h3><div class="bars">${days.map(x=>`<div class="${x.d==T?'now':''}" title="${rp(x.v)}"><div class="plot"><b>${x.v?short(x.v):''}</b><i style="height:${x.v/mx*75}%"></i></div><span>${x.h} ${+x.d.slice(8)}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Omzet per merchant</h3>${bm.map(x=>{const p=all?Math.round(x.v/all*100):0;return`<div class="mc"><img src="img/brand/${x.m}.png" alt=""><div><div class="ln"><span>${MN[x.m]}</span><span>${rp(x.v)}</span></div><div class="tr"><i style="width:${p}%"></i></div><div class="sm">${x.n} pesanan, ${p}% dari total</div></div></div>`}).join('')}</div></div>
+ <div class="card"><h3>Omzet per merchant</h3>${bm.map(x=>{const p=all?Math.round(x.v/all*100):0;return`<div class="mc"><img src="img/brand/${x.m}.${'png'}" onerror="this.onerror=null;this.src='img/brand/chagee.svg'" alt=""><div><div class="ln"><span>${MN[x.m]}</span><span>${rp(x.v)}</span></div><div class="tr"><i style="width:${p}%"></i></div><div class="sm">${x.n} pesanan, ${p}% dari total</div></div></div>`}).join('')}</div></div>
  <div class="two"><div class="card"><h3>Menu terlaris</h3>${top.length?top.map(([n,c])=>`<div class="li"><span>${esc(n)}</span><b>${c} terjual</b></div>`).join(''):'<div class="sm">Belum ada penjualan.</div>'}</div>
  <div class="card"><h3>Status pesanan</h3>${[['baru','Baru'],['proses','Diproses'],['siap','Siap diambil'],['selesai','Selesai'],['batal','Dibatalkan']].map(([k,l])=>`<div class="li"><span class="st ${k}">${l}</span><b>${S.orders.filter(o=>o.status==k).length}</b></div>`).join('')}</div></div>`}
 // ===== PESANAN =====

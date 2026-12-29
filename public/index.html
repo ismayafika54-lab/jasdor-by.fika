@@ -141,38 +141,64 @@ h2 em,.hero h1 em{background-image:linear-gradient(135deg,#6f9be0,#e598aa)}
 .picked #ar,.picked .srch,.picked details.man{display:none}.chg{margin-top:8px;width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--slate);border-radius:99px;padding:11px;font:700 13.5px inherit;font-family:inherit;cursor:pointer}
 details.man summary{list-style:none;display:flex;justify-content:center;align-items:center;gap:8px;border:1.5px dashed var(--line);border-radius:99px;padding:12px}details.man summary::-webkit-details-marker{display:none}details.man summary:before{content:"✎"}
 details.man[open] summary{margin-bottom:10px;border-style:solid}details.man .r2{display:flex;gap:8px;align-items:stretch}details.man input{flex:1;min-width:0;width:100%;border:1.5px solid var(--line);border-radius:99px;padding:12px 16px;font:500 16px inherit;font-family:inherit;background:transparent;color:inherit}details.man .btn{flex:none;width:auto;margin:0;padding:12px 20px;border-radius:99px}
+</style><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><style>
+.hb2{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#fff,#dcecfc);display:flex;min-height:400px;border:1px solid var(--glw)}
+.hb2 img{position:absolute;right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:30% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.ht{position:relative;width:44%;padding:26px;text-align:center;color:var(--head)}.eb2{font-size:11px;letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:5px 12px;display:inline-block}
+.ht h1{font:400 76px/.8 'Great Vibes',cursive;color:#3f66a6;margin:18px 0 6px}.ht h1 span{display:block;color:#7ea8dc;font-size:.82em;padding-left:50px}.ht h2{font:400 28px 'Great Vibes',cursive;margin:8px 0}.ht p{font-size:13px;margin:0 auto 14px;max-width:290px}
+.cta{display:inline-flex;gap:14px;align-items:center;background:var(--g);color:#fff;text-decoration:none;border-radius:99px;padding:8px 8px 8px 24px;font-weight:700}.cta b{background:#fff;color:#3f66a6;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.feat{display:flex;justify-content:center;gap:20px;margin-top:16px;font-size:11.5px}.feat i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:50%;background:#fff;color:#5b86c6}
+#stores{scroll-margin-top:80px}html{scroll-behavior:smooth}
+.ai{width:22px;height:22px;transform-origin:50% 60%}.wig{animation:wg 1.8s ease-in-out infinite}.beat{animation:bt 1.3s infinite}.flap{animation:fp .9s ease-in-out infinite}.hop{animation:hp 1.6s infinite}.spin{animation:wg 3s ease-in-out infinite}
+@keyframes wg{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}@keyframes bt{40%{transform:scale(1.22)}}@keyframes fp{50%{transform:scaleX(.45)}}@keyframes hp{40%{transform:translateY(-4px)}}
+#mbt{border:1px solid var(--line);background:var(--glass);color:var(--head);border-radius:14px;width:42px;height:42px;font-size:20px;cursor:pointer;flex:none;margin-right:8px}
+#dr{position:fixed;inset:0;z-index:60;background:rgba(30,50,85,.45);display:none}#dr.show{display:block}#dr nav{width:min(290px,82%);height:100%;overflow:auto;background:linear-gradient(#fff,#e6f1fd);padding:22px 14px;color:#33496b}
+#dr a,#dr button{display:flex;gap:14px;align-items:center;width:100%;padding:13px;border:0;border-radius:16px;background:none;font:700 15px inherit;font-family:inherit;color:inherit;text-decoration:none;cursor:pointer}#dr .ai{color:#5b86c6}
+.bfx{position:fixed;width:34px;z-index:5;pointer-events:none;color:#8fb6ea;animation:drift 14s ease-in-out infinite}.bfx .ai{width:100%;height:auto;fill:#cfe2fa}@keyframes drift{33%{transform:translate(26px,-40px) rotate(10deg)}66%{transform:translate(-18px,24px) rotate(-10deg)}}
+html.dark{--head:#eaf3ff;--ink:#dbe8fa;--slate:#a9c2e6;--mute:#93a9c9;--blue:#263a5c;--glass:rgba(32,46,74,.82);--glw:rgba(140,175,230,.2);--line:rgba(140,175,230,.24);color-scheme:dark}
+html.dark body{background:#111a2c!important;color:var(--ink)}html.dark .hb2{background:linear-gradient(120deg,#17233b,#22375c)}html.dark .hb2 img{filter:brightness(.72)}html.dark .ht h1{color:#a9caff}
+html.dark :is(header,.loc,.loc input,.ol,.ac,.sh,.sheet,.card,.prod,.st,.chip,.ch,.tpr,#dr nav){background:#1b2944!important;color:var(--ink)!important;border-color:var(--line)!important}
+html.dark .feat i{background:#22324f}
+@media(max-width:700px){.hb2{display:block}.hb2 img{position:static;display:block;width:100%;height:230px;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}.ht{width:100%;padding:4px 18px 22px}.ht h1{font-size:62px}}
+html,body{background:linear-gradient(180deg,#e3effd,#fff 60%,#eaf3fd) fixed!important}body::before,body::after{display:none!important}
+html.dark,html.dark body{background:linear-gradient(180deg,#0f1728,#17233b) fixed!important}
+@media(max-width:700px){#mbt{width:36px;height:36px;margin-right:4px}header .brand{font-size:16px;white-space:nowrap}header .av{width:30px;height:30px}header{gap:6px!important;padding-inline:10px!important}header .btn{padding-inline:12px}header .ic{flex:none;width:36px;height:36px;padding:0}}
+@media(prefers-reduced-motion:reduce){.ai,.bfx{animation:none!important}}
+.hb3{position:relative;width:min(1200px,calc(100vw - 24px));left:50%;transform:translateX(-50%);border-radius:22px;overflow:hidden;line-height:0}.hb3 img{width:100%;height:auto}
+.hb3 .hot{position:absolute;left:12%;top:69.5%;width:19.5%;height:10.5%;border-radius:99px}
+@media(max-width:700px){.hb3{border-radius:14px}header .brand{font-size:14px}header{gap:5px!important}#cb{padding-inline:8px!important}}
+html.dark .hb3 img{filter:brightness(.82)}
+.item{position:relative}.item::after{content:"";position:absolute;width:24px;height:24px;top:30%;right:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23bcd6f8' stroke='%235b86c6' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;animation:bfl 5s ease-in-out infinite}
+.item:nth-child(2n)::after{right:auto;left:8px;top:18%;animation-delay:-2s;width:20px}.item:nth-child(3n)::after{top:8%;animation-delay:-3.5s}
+html.dark .tools{background:linear-gradient(#111b2f 78%,transparent)!important}html.dark .fld{background:#1b2944!important;color:var(--ink)!important}
+@media(max-width:480px){header .av{display:none}header .brand{font-size:15px}#cb{font-size:0!important;gap:4px;flex:none}#cb::before{content:"";width:19px;height:19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat}#cn{font-size:12px}}
+/* putih dominan, soft blue kalem (mode terang) */
+html:not(.dark){--g:linear-gradient(135deg,#7f9fce,#9cb7dd);--head:#3b5176;--tan:#7f9fce;--blue:#eaf1fb;--line:rgba(127,159,206,.22);--glass:rgba(255,255,255,.92);--glw:#fff}
+html:not(.dark),html:not(.dark) body{background:linear-gradient(180deg,#f5f8fd,#fff 35%,#fff) fixed!important}
+html:not(.dark) h2 em,html:not(.dark) header .brand span{background:none!important;color:#8aa8d6!important;-webkit-text-fill-color:#8aa8d6!important}
+html:not(.dark) .tag{background:#eaf1fb!important;color:#4f6d9c!important}
+html:not(.dark) .tools{background:linear-gradient(#fff 78%,transparent)!important}
+html:not(.dark) .loc svg:not(.ai){filter:saturate(.45)}
+.hb3{transition:transform .25s ease-out;will-change:transform}
+.hb3 i{position:absolute;pointer-events:none;font-style:normal;line-height:1}.hbf svg{width:100%;display:block;animation:hfl .5s ease-in-out infinite}.hbf{animation:hfly 9s ease-in-out infinite}
+@keyframes hfl{50%{transform:scaleX(.35)}}@keyframes hfly{25%{transform:translate(120%,-90%) rotate(14deg)}50%{transform:translate(220%,20%) rotate(-8deg)}75%{transform:translate(60%,90%) rotate(10deg)}}
+.hcl{bottom:-14%;width:34%;height:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));animation:hcl 14s ease-in-out infinite alternate}@keyframes hcl{to{transform:translate(28%,-10%) scale(1.15)}}
+.hsp{color:#fff;font-size:clamp(9px,1.6vw,20px);text-shadow:0 0 8px #fff;animation:hsp 2.6s ease-in-out infinite}@keyframes hsp{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.hbf,.hbf svg,.hcl,.hsp{animation:none}}
+.hb3 .all{display:block}.hb3 .hot{animation:hot 1.8s ease-out infinite}@keyframes hot{0%{box-shadow:0 0 0 0 rgba(255,255,255,.95)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+@keyframes bfl{0%,100%{transform:translate(0,0) rotate(-8deg) scaleX(1)}15%,45%,75%{transform:translate(-3px,-6px) scaleX(.5)}30%,60%{transform:translate(4px,-12px) scaleX(1) rotate(10deg)}}
+html.dark .item{background:#1b2944!important;border-color:var(--line)!important}html.dark .item :is(h3,b){color:var(--head)!important}
+@media(prefers-reduced-motion:reduce){.item::after{animation:none}}
 </style></head><body>
 <div class="bg"><i class="m" style="width:240px;height:240px;right:-60px;top:-40px"></i><i style="width:320px;height:320px;background:#c9ddf4;left:-90px;top:-60px"></i><i style="width:280px;height:280px;background:#f8e0e4;right:-100px;top:34%"></i><i style="width:300px;height:300px;background:#f2e5d3;left:-60px;bottom:-80px"></i></div>
 <div class="wrap">
-<header><div class="brand"><svg class="av" viewBox="0 0 40 40" aria-label="Jasdor"><circle cx="20" cy="20" r="20" fill="#dce9fa"/><circle cx="10" cy="11" r="4" fill="#b98862"/><circle cx="30" cy="11" r="4" fill="#b98862"/><ellipse cx="20" cy="22" rx="14" ry="12.500" fill="#d6ab80"/><rect x="11" y="22" width="18" height="11" rx="5.500" fill="#ecd1b0"/><ellipse cx="20" cy="24" rx="4" ry="2.500" fill="#5a3d2b"/><circle cx="13.500" cy="19" r="1.800" fill="#3b2a20"/><circle cx="26.500" cy="19" r="1.800" fill="#3b2a20"/><circle cx="20" cy="6" r="4.500" fill="#ffc94d"/></svg><div>jasdor <span>by.fika</span></div></div><button class="btn ic" id="fab" aria-label="Pemutar musik">♪</button><button class="btn" id="cb">Keranjang <b id="cn">0</b></button></header>
+<script>
+// logo Chagee: pakai chagee.png kalau ada, kalau belum pakai huruf C
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName=='IMG'&&t.src.includes('brand/chagee.png'))t.src='img/brand/chagee.svg'},true);
+</script>
+<header><button id="mbt" aria-label="Buka menu">☰</button><div class="brand"><svg class="av" viewBox="0 0 40 40" aria-label="Jasdor"><circle cx="20" cy="20" r="20" fill="#dce9fa"/><circle cx="10" cy="11" r="4" fill="#b98862"/><circle cx="30" cy="11" r="4" fill="#b98862"/><ellipse cx="20" cy="22" rx="14" ry="12.500" fill="#d6ab80"/><rect x="11" y="22" width="18" height="11" rx="5.500" fill="#ecd1b0"/><ellipse cx="20" cy="24" rx="4" ry="2.500" fill="#5a3d2b"/><circle cx="13.500" cy="19" r="1.800" fill="#3b2a20"/><circle cx="26.500" cy="19" r="1.800" fill="#3b2a20"/><circle cx="20" cy="6" r="4.500" fill="#ffc94d"/></svg><div>jasdor <span>by.fika</span></div></div><button class="btn ic" id="tm" aria-label="Ganti mode terang atau gelap" style="color:var(--head)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button><button class="btn ic" id="fab" aria-label="Pemutar musik">♪</button><button class="btn" id="cb">Keranjang <b id="cn">0</b></button></header>
 
-<div class="herowrap">
- <svg class="fly" style="top:-20px;right:14px;width:40px;animation-duration:5s" viewBox="0 0 40 32"><g class="wl"><path d="M20 16C10 2 0 6 3 16c2 8 12 8 17 0z" fill="#a9c8f0"/></g><g class="wr"><path d="M20 16C30 2 40 6 37 16c-2 8-12 8-17 0z" fill="#ffc6d6"/></g><rect x="19" y="8" width="2" height="17" rx="1" fill="#6a87a8"/></svg>
- <svg class="fly" style="bottom:70px;left:-10px;width:34px;animation-duration:7s;animation-delay:-2s" viewBox="0 0 40 32"><g class="wl"><path d="M20 16C10 2 0 6 3 16c2 8 12 8 17 0z" fill="#bcd6f5"/></g><g class="wr"><path d="M20 16C30 2 40 6 37 16c-2 8-12 8-17 0z" fill="#eaf2fb"/></g><rect x="19" y="8" width="2" height="17" rx="1" fill="#6a87a8"/></svg>
- <svg class="fly" style="top:-16px;left:30px;width:26px;animation-duration:4s" viewBox="0 0 24 22"><path class="hb" d="M12 21S2 14 2 7.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 10 2.500C22 14 12 21 12 21z" fill="#ff9fb8"/></svg>
- <svg class="fly" style="top:34%;right:-10px;width:44px;animation-duration:8s;animation-delay:-3s" viewBox="0 0 40 28"><g class="bw"><path d="M2 12Q10 2 20 14Q30 2 38 12" stroke="#6f9bd6" stroke-width="3.500" fill="none" stroke-linecap="round"/></g></svg>
- <svg class="fly" style="top:42%;left:-14px;width:22px;animation-duration:3.500s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f3dcae"/></svg>
- <svg class="fly" style="bottom:-14px;right:60px;width:30px;animation-duration:5.500s;animation-delay:-1s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/></svg>
- <svg class="fly" style="top:-26px;left:46%;width:64px;animation-duration:10s" viewBox="0 0 64 30"><path d="M10 26a9 9 0 0 1 2-17 12 12 0 0 1 23-2 10 10 0 0 1 18 6 7 7 0 0 1 1 13z" fill="#fff" opacity=".95"/></svg>
-<section class="hero">
- <i class="bub" style="width:150px;height:150px;right:-40px;top:-30px"></i><i class="bub" style="width:70px;height:70px;right:30px;bottom:20px;animation-delay:-4s"></i><i class="bub" style="width:36px;height:36px;left:46%;top:18px;animation-delay:-7s"></i>
- <div><div class="eb">A little treat, a little happiness</div><h1>Ngopi santai, hari jadi <em>manis.</em></h1><p>Pilih minuman favoritmu dari merchant kesayangan. Duduk nyaman, biar capybara yang nemenin.</p><a href="#menu"><button class="btn" type="button">Lihat menu →</button></a></div>
- <svg class="mas" viewBox="0 0 220 180" aria-label="Maskot capybara membawa kopi">
- <ellipse class="rp" cx="110" cy="164" rx="88" ry="11" fill="#a9c8f2" opacity=".7"/><ellipse class="rp" cx="110" cy="164" rx="62" ry="7" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
- <ellipse cx="32" cy="160" rx="22" ry="7" fill="#e5eedf"/><circle cx="32" cy="153" r="6" fill="#ffb8cc"/><circle cx="32" cy="153" r="2.500" fill="#fff3a8"/>
- <ellipse cx="76" cy="157" rx="17" ry="9" fill="#a67a56"/><ellipse cx="144" cy="157" rx="17" ry="9" fill="#a67a56"/>
- <ellipse cx="110" cy="122" rx="74" ry="42" fill="#c99c72"/><ellipse cx="110" cy="136" rx="44" ry="22" fill="#dcb58e" opacity=".75"/>
- <circle cx="68" cy="52" r="11" fill="#b98862"/><circle cx="152" cy="52" r="11" fill="#b98862"/><circle cx="68" cy="52" r="5" fill="#9c6d49"/><circle cx="152" cy="52" r="5" fill="#9c6d49"/>
- <ellipse cx="110" cy="88" rx="58" ry="44" fill="#d6ab80"/><rect x="78" y="86" width="64" height="38" rx="19" fill="#ecd1b0"/>
- <ellipse cx="110" cy="92" rx="14" ry="8" fill="#5a3d2b"/><ellipse cx="105" cy="90" rx="4" ry="2" fill="#fff" opacity=".35"/>
- <ellipse class="eye" cx="84" cy="80" rx="5" ry="6.500" fill="#3b2a20"/><ellipse class="eye" cx="136" cy="80" rx="5" ry="6.500" fill="#3b2a20"/><circle cx="86" cy="78" r="1.800" fill="#fff"/><circle cx="138" cy="78" r="1.800" fill="#fff"/>
- <path d="M101 108q9 8 18 0" stroke="#5a3d2b" stroke-width="3" fill="none" stroke-linecap="round"/>
- <circle cx="70" cy="98" r="8" fill="#f5a8a0" opacity=".6"/><circle cx="150" cy="98" r="8" fill="#f5a8a0" opacity=".6"/>
- <g transform="rotate(-8 110 40)"><circle cx="110" cy="38" r="15" fill="#ffc94d"/><circle cx="105" cy="33" r="4.500" fill="#fff" opacity=".5"/><path d="M110 23q9-9 17-3-6 9-17 3z" fill="#6cc08b"/></g>
- <rect x="152" y="118" width="32" height="40" rx="10" fill="#f8faff" stroke="#9fbbe6" stroke-width="3"/><rect x="156" y="131" width="24" height="12" rx="4" fill="#dbe8f8"/><path d="M170 118l9-18" stroke="#ff9fb8" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="154" cy="130" rx="11" ry="9" fill="#b98862"/>
- <path class="sp" d="M34 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/><path class="sp" style="animation-delay:1.200s" d="M196 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
-</svg>
-</section></div>
+<div class="herowrap"><section class="hb3"><a class="all" href="#stores" tabindex="-1" aria-hidden="true"><img src="img/hero.jpg" width="1600" height="600" alt="Promo by.fika, manisnya kayak mimpi"></a><a class="hot" href="#stores" aria-label="Lihat Koleksi Rasa"></a><i class="hbf" style="left:36%;top:14%;width:3.2%;animation-delay:-0s"><svg viewBox='0 0 24 24' fill='rgba(188,214,248,.9)' stroke='#7f9fce' stroke-width='.8' stroke-linejoin='round'><path d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/></svg></i><i class="hbf" style="left:82%;top:9%;width:4.5%;animation-delay:-2s"><svg viewBox='0 0 24 24' fill='rgba(188,214,248,.9)' stroke='#7f9fce' stroke-width='.8' stroke-linejoin='round'><path d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/></svg></i><i class="hbf" style="left:93%;top:46%;width:2.6%;animation-delay:-4s"><svg viewBox='0 0 24 24' fill='rgba(188,214,248,.9)' stroke='#7f9fce' stroke-width='.8' stroke-linejoin='round'><path d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/></svg></i><i class="hbf" style="left:44%;top:62%;width:2.2%;animation-delay:-1s"><svg viewBox='0 0 24 24' fill='rgba(188,214,248,.9)' stroke='#7f9fce' stroke-width='.8' stroke-linejoin='round'><path d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/></svg></i><i class="hbf" style="left:3%;top:40%;width:2.4%;animation-delay:-3s"><svg viewBox='0 0 24 24' fill='rgba(188,214,248,.9)' stroke='#7f9fce' stroke-width='.8' stroke-linejoin='round'><path d='M12 12C8 4 2 6 4 11c-2 6 6 8 8 1 2 7 10 5 8-1 2-5-4-7-8 1zM12 9v10'/></svg></i><i class="hcl" style="left:-5%;animation-delay:-0s"></i><i class="hcl" style="left:40%;animation-delay:-6s"></i><i class="hcl" style="left:75%;animation-delay:-11s"></i></section></div>
 
 <h2>Pilih <em>lokasi</em></h2><p class="sub">Temukan outlet terdekat, menu yang tersedia ikut menyesuaikan.</p>
 <div class="loc">
@@ -216,7 +242,8 @@ const WA_NUMBER='6289525331719'; // 0895-2533-1719
 const ST={
  fore:{name:'Fore Coffee',f:p=>p*.8,tag:'Live Green, Live Better',ab:'F',col:'#4aa37a',bd:'Diskon 20%'},
  kopken:{name:'Kopi Kenangan',f:p=>p*.5+5000,two:1,tag:'Untuk kamu, yang selalu spesial',ab:'K',col:'#c0392b',bd:'Promo'},
- janjiw:{name:'Janji Jiwa',f:p=>p*.5+5000,two:1,tag:'Teman Sejati di Setiap Cerita',ab:'J',col:'#e8604c',bd:'Promo'}};
+ janjiw:{name:'Janji Jiwa',f:p=>p*.5+5000,two:1,tag:'Teman Sejati di Setiap Cerita',ab:'J',col:'#e8604c',bd:'Promo'},
+ chagee:{name:'Chagee',f:p=>p*.7,two:1,tag:'Teh susu pilihan',ab:'C',col:'#8c2f39',bd:'Diskon 30%'}};
 const AREAS=['Serang','Cilegon','Tangerang','Jakarta','Bogor','Depok','Bekasi','Bandung'];
 // ========================
 const $=s=>document.querySelector(s),rp=n=>'Rp'+n.toLocaleString('id-ID');
@@ -227,17 +254,17 @@ const noPromo=i=>/merch/i.test(i.c)||/greeting card/i.test(i.n); // merchandise 
 function pr(m,p,it){if(it&&noPromo(it))return{now:p,was:0,tag:''};const v=Math.round(ST[m].f(p)/100)*100;return v<p?{now:v,was:ST[m].two?p:0,tag:ST[m].two?'Promo':'-20%'}:{now:p,was:0,tag:''}}
 function init(){for(const m in D)D[m].items.forEach(x=>{x.k=m+'|'+x.n;x.so=false});
  drawAreas();drawStores();draw();findOut()}
-Promise.all([fetch('data/menu.json').then(r=>r.json()),fetch('/extra').then(r=>r.json()).catch(()=>({items:[],ov:{}}))]).then(([d,ex])=>{D=d;OV=ex.ov||{};(ex.items||[]).forEach(x=>{if(D[x.m]){const it={n:x.n,c:x.c,p:x.p,d:x.d,i:x.i||'',k:x.m+'|'+x.n,so:!!x.so};(EXC[x.m]=EXC[x.m]||[]).push(it);D[x.m].items.push(it)}});init()});
-const LOGO={fore:'img/brand/fore.png',kopken:'img/brand/kopken.png',janjiw:'img/brand/janjiw.png'},TINT={fore:['#e1edf9','#7ea8dc'],kopken:['#fbe2e6','#e59aa8'],janjiw:['#f6ebdb','#cfa77f']};
+Promise.all([fetch('data/menu.json').then(r=>r.json()),fetch('/extra').then(r=>r.json()).catch(()=>({items:[],ov:{}}))]).then(([d,ex])=>{D=d;D.chagee=D.chagee||{items:[]};OV=ex.ov||{};(ex.items||[]).forEach(x=>{if(D[x.m]){const it={n:x.n,c:x.c,p:x.p,d:x.d,i:x.i||'',k:x.m+'|'+x.n,so:!!x.so};(EXC[x.m]=EXC[x.m]||[]).push(it);D[x.m].items.push(it)}});init()});
+const LOGO={chagee:'img/brand/chagee.png',fore:'img/brand/fore.png',kopken:'img/brand/kopken.png',janjiw:'img/brand/janjiw.png'},TINT={chagee:['#eef4fc','#a9c1e4'],fore:['#eef4fc','#a9c1e4'],kopken:['#eef4fc','#a9c1e4'],janjiw:['#eef4fc','#a9c1e4']};
 const PEEK=(s,ht)=>`<svg class="cbs pk" style="${s}" viewBox="0 0 64 36" aria-hidden="true"><circle cx="14" cy="10" r="7" fill="#b98862"/><circle cx="50" cy="10" r="7" fill="#b98862"/><circle cx="14" cy="10" r="3" fill="#9c6d49"/><circle cx="50" cy="10" r="3" fill="#9c6d49"/><path d="M6 36C4 18 16 8 32 8s28 10 26 28z" fill="#d6ab80"/><rect x="20" y="22" width="24" height="14" rx="7" fill="#ecd1b0"/><ellipse cx="32" cy="25" rx="6" ry="3.500" fill="#5a3d2b"/><ellipse class="eye" cx="20" cy="19" rx="2.400" ry="3" fill="#3b2a20"/><ellipse class="eye" cx="44" cy="19" rx="2.400" ry="3" fill="#3b2a20"/><circle cx="14" cy="27" r="3.500" fill="#f5a8a0" opacity=".6"/><circle cx="50" cy="27" r="3.500" fill="#f5a8a0" opacity=".6"/><circle cx="32" cy="6" r="6" fill="#ffc94d"/><path d="M32 1q5-5 9-2-3 5-9 2z" fill="#6cc08b"/><ellipse cx="18" cy="35" rx="6" ry="3.500" fill="#b98862"/><ellipse cx="46" cy="35" rx="6" ry="3.500" fill="#b98862"/>${ht?'<path class="hb" d="M58 -4s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#f6a5b6"/>':''}</svg>`;
 const SLEEP=s=>`<svg class="cbs sl" style="${s}" viewBox="0 0 64 50" aria-hidden="true"><ellipse cx="32" cy="40" rx="26" ry="11" fill="#c99c72"/><circle cx="17" cy="14" r="5" fill="#b98862"/><circle cx="47" cy="14" r="5" fill="#b98862"/><ellipse cx="32" cy="27" rx="18" ry="15" fill="#d6ab80"/><rect x="22" y="28" width="20" height="12" rx="6" fill="#ecd1b0"/><ellipse cx="32" cy="30" rx="5" ry="3" fill="#5a3d2b"/><path d="M21 23q3.500 3.500 7 0M36 23q3.500 3.500 7 0" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="9" r="6" fill="#ffc94d"/><text class="zz" x="50" y="14" font-size="10" font-weight="800" fill="#7ea8dc">z</text><text class="zz" style="animation-delay:1s" x="56" y="5" font-size="8" font-weight="800" fill="#e59aa8">z</text></svg>`;
-const SPR={fore:PEEK('right:84px'),kopken:SLEEP('right:96px'),janjiw:PEEK('left:80px',1)};
+const SPR={chagee:PEEK('right:84px'),fore:PEEK('right:84px'),kopken:SLEEP('right:96px'),janjiw:PEEK('left:80px',1)};
 function drawStores(){$('#stores').innerHTML=Object.keys(ST).map(m=>{const ph=D[m].items.filter(i=>i.i&&!noPromo(i)).slice(0,4);return`<button class="store ${m==cur?'on':''}" data-m="${m}" style="--t:${TINT[m][0]};--c:${TINT[m][1]}">${SPR[m]}<img class="lgi" src="${LOGO[m]}" alt="${ST[m].name}"><div class="stx"><b>${ST[m].name}</b><small>${ST[m].tag}</small><div class="strip">${ph.map(i=>`<img src="${i.i}" alt="" loading="lazy">`).join('')}</div></div><span class="bd">${ST[m].bd}</span></button>`}).join('')}
 $('#stores').onclick=e=>{const b=e.target.closest('.store');if(!b)return;cur=b.dataset.m;cat='Semua';$('#q').value='';drawStores();draw();findOut();$('#menu').scrollIntoView()};
 function draw(){const all=items(cur),cats=['Semua',...new Set(all.map(i=>i.c))],q=$('#q').value.toLowerCase();
  $('#chips').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}">${c}</button>`).join('');
  const list=all.filter(i=>(cat=='Semua'||i.c==cat)&&i.n.toLowerCase().includes(q));
- $('#grid').innerHTML=list.length?list.map(i=>{const p=pr(cur,i.p,i);return`<article class="item ${i.so?'so':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${i.i?`<img loading="lazy" src="${i.i}" alt="${i.n}">`:'<div class="ph">☕</div>'}<div><h3>${i.n}</h3><div class="pr"><span>${p.was?`<s>${rp(p.was)}</s>`:''}<b>${rp(p.now)}</b></span><button class="add" ${i.so?'disabled':''} data-k="${i.k}" aria-label="Tambah ${i.n}">${i.so?'Habis':'+'}</button></div></div></article>`}).join(''):'<p class="empty">Menu tidak ketemu. Coba kata lain.</p>';
+ $('#grid').innerHTML=list.length?list.map(i=>{const p=pr(cur,i.p,i);return`<article class="item ${i.so?'so':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${i.i?`<img loading="lazy" src="${i.i}" alt="${i.n}">`:'<div class="ph">☕</div>'}<div><h3>${i.n}</h3><div class="pr"><span>${p.was?`<s>${rp(p.was)}</s>`:''}<b>${rp(p.now)}</b></span><button class="add" ${i.so?'disabled':''} data-k="${i.k}" aria-label="Tambah ${i.n}">${i.so?'Habis':'+'}</button></div></div></article>`}).join(''):'<p class="empty">'+(cur=='chagee'&&!$('#q').value&&!items(cur).length?(OUT.chagee?'Menu Chagee untuk outlet ini belum terbaca.':'Pilih outlet Chagee di atas dulu, menunya akan muncul di sini.'):'Menu tidak ketemu. Coba kata lain.')+'</p>';
  $('#stt').innerHTML=live[cur]?`<b>● Realtime</b> dari outlet ${live[cur].o}, dicek ${live[cur].t.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}. Menu habis ditandai.`:(apiOff?'Mode katalog: menu realtime aktif kalau web dijalankan lewat server.':'Katalog menu. Pilih outlet untuk melihat menu yang tersedia sekarang.')}
 $('#chips').onclick=e=>{if(e.target.classList.contains('chip')){cat=e.target.textContent;draw()}};$('#q').oninput=draw;
 $('#grid').onclick=e=>{const b=e.target.closest('.add');if(!b||b.disabled)return;openOpt(items(cur).find(x=>x.k==b.dataset.k))};
@@ -268,10 +295,10 @@ $('#cl').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;cart[b.da
 $('#cb').onclick=()=>$('#cs').classList.add('show');
 // ====== VARIAN (ikut opsi API kalau outlet dipilih, kalau tidak pakai standar) ======
 // tambahan harga Large: tetap, tidak ikut harga API dan tidak kena promo
-const SUR=m=>m=='fore'?7000:5000,isSize=g=>g.key=='size'||/size|ukuran/i.test(g.name),isL=t=>/^\s*large\b/i.test(t||'');
+const SUR=m=>m=='chagee'?0:m=='fore'?7000:5000,isSize=g=>g.key=='size'||/size|ukuran/i.test(g.name),isL=t=>/^\s*large\b/i.test(t||'');
 const DEF0=m=>[{key:'temp',name:'Temperature',ch:[['Ice',0],['Hot',0]]},{key:'size',name:'Size',ch:[['Regular',0],['Large',SUR(m)]]},{key:'ice',name:'Ice Level',ch:[['Normal Ice',0],['Less Ice',0],['No Ice',0]]},{key:'sugar',name:'Sugar Level',ch:[['Normal Sugar',0],['Less Sugar',0],['No Sugar',0]]}];
 const TOP=['Espresso Shot Kenangan Blend','Espresso Shot Juwara Beans','Golden Boba','Grass Jelly','Oreo','Whipped Cream Chocolate','Whipped Cream Vanilla','Caramel Crumble','Gula Aren'];
-const DEF=m=>DEF0(m).concat(m=='kopken'?[{key:'topping',name:'Topping',multi:1,ch:TOP.map(t=>[t,6000,t])}]:[]);
+const DEF=m=>DEF0(m).filter(g=>m!='chagee'||g.key!='size').concat(m=='kopken'?[{key:'topping',name:'Topping',multi:1,ch:TOP.map(t=>[t,6000,t])}]:[]);
 const plain=i=>noPromo(i)||/food|toast|bites|pastry|deli|boulangerie|chicken|bottled|ready|home|combo|merch|snack|bread/i.test(i.c)||/croissant|toast|chicken|roti|cake|sandwich|donut|cookie|brownie|bagel|muffin|waffle|danish|puff|nugget|burger|panini|fries|bread|croffle|\bpie\b|sausage|dimsum|pasta|risoles|tumbler|tote|mug\b/i.test(i.n);
 let OI=null;
 function addLine(it,o){const key=[it.k,o.size,o.opts,o.note,o.bp].join('|');(cart[key]=cart[key]||{q:0,m:cur,it,ck:o.ck,bp:o.bp,x:o.x,size:o.size,opts:o.opts,note:o.note}).q+=o.q;upd()}
@@ -279,7 +306,7 @@ function openOpt(it){if(!it)return;const pl=plain(it),g=pl?[]:DEF(cur);
  OI={it,g,touched:new Set(),s:g.map(x=>x.multi?[]:[0]),q:1,vars:[],vk:new Set(),load:!pl&&!!(OUT[cur]&&OUT[cur].id&&it.id)};$('#on').value='';rOpt();$('#os').classList.add('show');
  if(OI.load){const o=OI;fetch('/api/menu/'+cur+'/outlets/'+OUT[cur].id+'/products/'+it.id).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(OI!==o)return;if(!(j.options||[]).length)throw 'kosong';
   const lab=(g,k)=>String(g.ch[k]&&g.ch[k][0]).toLowerCase(),keep={};o.g.forEach((g,i)=>{if(o.touched.has(g.key))keep[g.key]=o.s[i].map(k=>lab(g,k))});
-  o.g=j.options.map(a=>({key:a.key,name:a.name,multi:/topping/i.test(a.name),ch:a.choices.map(c=>[c.label,isSize(a)&&isL(c.label)?SUR(cur):c.extra_price||0,c.value])}));
+  o.g=j.options.map(a=>({key:a.key,name:a.name,multi:/topping/i.test(a.name),ch:a.choices.map(c=>[c.label,cur!='chagee'&&isSize(a)&&isL(c.label)?SUR(cur):c.extra_price||0,c.value])}));
   o.s=j.options.map(a=>{const i=a.choices.findIndex(c=>c.value==a.default);return[i<0?(/topping/i.test(a.name)?-1:0):i].filter(x=>x>=0)});
   o.g.forEach((g,i)=>{if(keep[g.key]){const l=g.ch.map((c,k)=>k).filter(k=>keep[g.key].includes(lab(g,k)));if(l.length||g.multi)o.s[i]=l}});
   o.vars=j.variants||[];o.vk=new Set(o.vars.flatMap(v=>Object.keys(v.options)))}).then(()=>{o.src='api'}).catch(e=>{o.err=e;console.warn('varian outlet gagal dibaca:',e)}).finally(()=>{o.load=false;if(OI===o)rOpt()})}}
@@ -287,7 +314,7 @@ function vis(){return OI.g.map((g,i)=>({g,i})).filter(({g,i})=>!(g.key=='ice'&&O
 // harga mengikuti aturan API: harga variants yang cocok + extra_price hanya dari opsi yang key-nya tidak disebut di variants
 function unit(){const o=OI,sel={};o.g.forEach((g,i)=>sel[g.key]=o.s[i].map(j=>g.ch[j]&&g.ch[j][2]));
  // Large: harga dasar diambil dari ukuran regular, lalu ditambah nominal tetap
- const si=o.g.findIndex(isSize),sg=o.g[si],reg=sg&&sg.ch.find(c=>!isL(c[0])),big=!!reg&&isL((sg.ch[o.s[si][0]]||[])[0]);if(big)sel[sg.key]=[reg[2]];
+ const si=o.g.findIndex(isSize),sg=o.g[si],reg=cur!='chagee'&&sg&&sg.ch.find(c=>!isL(c[0])),big=!!reg&&isL((sg.ch[o.s[si][0]]||[])[0]);if(big)sel[sg.key]=[reg[2]];
  const v=o.vars.find(v=>Object.entries(v.options).every(([k,val])=>(sel[k]||[]).includes(val)));let x=0;
  vis().forEach(({g,i})=>{if(!(big&&i==si)&&!o.vk.has(g.key))x+=o.s[i].reduce((b,j)=>b+(g.ch[j]?g.ch[j][1]:0),0)});if(big)x+=SUR(cur);return{bp:v?v.price:o.it.p,x}}
 function rOpt(){const o=OI,u=unit(),it=o.it,p=pr(cur,it.p,it);
@@ -331,4 +358,18 @@ $('#nx').onclick=()=>play((ti+1)%tracks.length);$('#pv').onclick=()=>play((ti-1+
 $('#vol').oninput=e=>{const v=e.target.value/100;au.volume=v};
 $('#mf').onchange=e=>{[...e.target.files].forEach(f=>tracks.push({t:f.name.replace(/\.[^.]+$/,''),s:'Dari HP kamu',file:URL.createObjectURL(f)}));drawTl();e.target.value=''};
 drawTl();upd();
-</script></body></html>
+</script><div id="dr"><nav><a href="#"><svg class="ai hop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/></svg>Beranda</a><a href="#stores"><svg class="ai wig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 12h-9zM5 8h14M12 8l2-5h3"/></svg>Koleksi Rasa</a><a href="#menu"><svg class="ai beat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 14.5 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.5-8 11-8 11z"/></svg>Daftar Menu</a><button id="dk"><svg class="ai wig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Keranjang</button><button id="dm"><svg class="ai spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.5z"/></svg><span id="dmt">Mode gelap</span></button></nav></div>
+
+<script>
+(()=>{const h=document.documentElement,dr=document.getElementById('dr'),set=d=>{h.classList.toggle('dark',d);document.getElementById('tm').innerHTML=d?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';document.getElementById('dmt').textContent=d?'Mode terang':'Mode gelap'};
+let d=matchMedia('(prefers-color-scheme:dark)').matches;try{if(localStorage.mode)d=localStorage.mode=='dark'}catch{}set(d);
+document.getElementById('tm').onclick=()=>{d=!d;set(d);try{localStorage.mode=d?'dark':'light'}catch{}};
+document.getElementById('mbt').onclick=()=>dr.classList.add('show');
+dr.onclick=e=>{if(e.target.closest('#dm')){d=!d;set(d);try{localStorage.mode=d?'dark':'light'}catch{}return}if(e.target==dr||e.target.closest('a,#dk'))dr.classList.remove('show');if(e.target.closest('#dk'))document.getElementById('cb').click()}})();
+</script><script>
+// efek 3D: banner miring mengikuti jari / kursor, gambar tetap utuh
+(()=>{const c=document.querySelector('.hb3');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const move=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateX(-50%) perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`},stop=()=>c.style.transform='';
+c.addEventListener('pointermove',move);c.addEventListener('pointerleave',stop);c.addEventListener('pointerup',stop);c.addEventListener('pointercancel',stop)})();
+</script>
+</body></html>
