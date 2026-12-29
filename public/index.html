@@ -206,6 +206,15 @@ html.dark :is(.ol,.tpr,.trk).on{border-color:#8fb4ee!important}
 .strip img{width:42px;height:42px}
 .bd{flex:none}
 @media(max-width:480px){.store{padding:14px;gap:12px}.lgi{width:48px;height:48px;border-radius:16px}.bd{position:absolute;top:12px;right:12px;font-size:11px;padding:4px 10px}.store b{padding-right:88px;font-size:17px}.strip img{width:38px;height:38px}}
+
+/* ===== sembunyikan lokasi manual + tombol koleksi timbul ===== */
+details.man{display:none!important}
+.herowrap .cta2{position:relative;overflow:hidden;margin-top:18px;margin-bottom:10px;padding:15px 34px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#5f8ad0,#8fb2e6);border:2px solid rgba(255,255,255,.7);box-shadow:0 7px 0 #3f649f,0 18px 26px -8px rgba(60,100,180,.65);animation:ctaf 2.4s ease-in-out infinite}
+.cta2::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:ctas 2.8s ease-in-out infinite}
+.herowrap .cta2:hover{filter:brightness(1.07)}
+.herowrap .cta2:active{animation:none;transform:translateY(6px);box-shadow:0 1px 0 #3f649f,0 8px 14px -8px rgba(60,100,180,.6)}
+@keyframes ctaf{50%{transform:translateY(-6px) scale(1.04)}}
+@keyframes ctas{55%,100%{left:130%}}
 </style></head><body>
 <div class="bg"><i class="m" style="width:240px;height:240px;right:-60px;top:-40px"></i><i style="width:320px;height:320px;background:#c9ddf4;left:-90px;top:-60px"></i><i style="width:280px;height:280px;background:#f8e0e4;right:-100px;top:34%"></i><i style="width:300px;height:300px;background:#f2e5d3;left:-60px;bottom:-80px"></i></div>
 <div class="wrap">
